@@ -1,0 +1,23 @@
+ethereum_rpc = "https://ethereum-rpc.publicnode.com"
+drosera_rpc = "https://relay.ethereum.drosera.io"
+eth_chain_id = 1
+drosera_address = "0x01C344b8406c3237a6b9dbd06ef2832142866d87"
+
+[traps.dao_treasury_drain_guard_trap]
+path = "out/DaoTreasuryDrainGuardTrap.sol/DaoTreasuryDrainGuardTrap.json"
+response_contract = "0xREPLACE_WITH_DEPLOYED_RESPONSE"
+response_function = "handleIncident((bytes32,bytes32,address,uint256,uint256,uint256,address,uint256,uint256,address,uint256,address,address,uint256,bytes32,bytes))"
+
+cooldown_period_blocks = 5
+block_sample_size = 3
+# Must equal DaoTreasuryDrainGuardTrap.REQUIRED_SAMPLES.
+# The trap rejects shorter and longer windows to keep invariant semantics fixed.
+
+min_number_of_operators = 3
+max_number_of_operators = 7
+private_trap = false
+whitelist = []
+
+# IMPORTANT:
+# DaoTreasuryDrainGuardTrap reads registry from DaoTreasuryDeployConfig.REGISTRY.
+# Rebuild after setting the deployed registry address in src/DaoTreasuryDeployConfig.sol.
